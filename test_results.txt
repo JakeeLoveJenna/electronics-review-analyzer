@@ -1,0 +1,132 @@
+HELD-OUT TEST DETAILS
+
+Review: I can use the device for a full workday without plugging it in.
+Expected: Battery
+Actual:   Battery
+Scores:   Battery: 90.06%, Performance: 50.36%, Screen: 28.82%, Price: 18.33%
+Result:   PASS
+
+Review: It loses charge even when I barely use it.
+Expected: Battery
+Actual:   Battery, Price
+Scores:   Battery: 91.86%, Performance: 63.08%, Screen: 16.59%, Price: 86.15%
+Result:   FAIL
+
+Review: The tablet freezes when I open several apps.
+Expected: Performance
+Actual:   None
+Scores:   Battery: 13.96%, Performance: 60.87%, Screen: 54.53%, Price: 12.09%
+Result:   FAIL
+
+Review: Moving between applications is effortless.
+Expected: Performance
+Actual:   None
+Scores:   Battery: 0.71%, Performance: 48.02%, Screen: 0.75%, Price: 3.59%
+Result:   FAIL
+
+Review: The display has poor contrast in sunlight.
+Expected: Screen
+Actual:   Screen
+Scores:   Battery: 4.62%, Performance: 59.39%, Screen: 88.81%, Price: 26.64%
+Result:   PASS
+
+Review: Images on this monitor look incredibly sharp.
+Expected: Screen
+Actual:   None
+Scores:   Battery: 3.21%, Performance: 60.27%, Screen: 68.72%, Price: 9.11%
+Result:   FAIL
+
+Review: The cost is well within my budget.
+Expected: Price
+Actual:   Price
+Scores:   Battery: 4.84%, Performance: 24.61%, Screen: 12.82%, Price: 96.35%
+Result:   PASS
+
+Review: I would buy it if it were a little cheaper.
+Expected: Price
+Actual:   Price
+Scores:   Battery: 4.50%, Performance: 24.60%, Screen: 16.39%, Price: 97.03%
+Result:   PASS
+
+Review: It recharges quickly, yet apps frequently freeze.
+Expected: Battery, Performance
+Actual:   Battery, Performance
+Scores:   Battery: 92.57%, Performance: 79.22%, Screen: 22.37%, Price: 51.32%
+Result:   PASS
+
+Review: I like the clear display and the long time between charges.
+Expected: Battery, Screen
+Actual:   Battery, Performance, Screen
+Scores:   Battery: 90.32%, Performance: 83.18%, Screen: 82.15%, Price: 62.03%
+Result:   FAIL
+
+Review: It costs very little and holds a charge for hours.
+Expected: Battery, Price
+Actual:   Battery, Price
+Scores:   Battery: 77.71%, Performance: 43.91%, Screen: 21.07%, Price: 96.16%
+Result:   PASS
+
+Review: The display looks excellent, and games run without stuttering.
+Expected: Performance, Screen
+Actual:   Performance, Screen
+Scores:   Battery: 1.00%, Performance: 87.31%, Screen: 82.19%, Price: 10.14%
+Result:   PASS
+
+Review: It is expensive despite its fast processor.
+Expected: Performance, Price
+Actual:   Performance, Price
+Scores:   Battery: 2.54%, Performance: 94.13%, Screen: 44.18%, Price: 96.97%
+Result:   PASS
+
+Review: The display is dull for such an expensive device.
+Expected: Price, Screen
+Actual:   Price, Screen
+Scores:   Battery: 0.53%, Performance: 39.55%, Screen: 97.31%, Price: 95.64%
+Result:   PASS
+
+Review: The device is responsive, lasts all day on one charge, and has a vivid display.
+Expected: Battery, Performance, Screen
+Actual:   Battery, Performance
+Scores:   Battery: 89.96%, Performance: 96.64%, Screen: 65.89%, Price: 15.97%
+Result:   FAIL
+
+Review: It is reasonably priced, handles games smoothly, has a clear display, and charges quickly.
+Expected: Battery, Performance, Price, Screen
+Actual:   Performance, Price
+Scores:   Battery: 65.79%, Performance: 94.60%, Screen: 53.40%, Price: 96.75%
+Result:   FAIL
+
+Review: The seller replied to my message immediately.
+Expected: None
+Actual:   None
+Scores:   Battery: 2.16%, Performance: 9.38%, Screen: 7.75%, Price: 33.90%
+Result:   PASS
+
+Review: The box included a protective case.
+Expected: None
+Actual:   None
+Scores:   Battery: 4.98%, Performance: 9.80%, Screen: 13.40%, Price: 24.47%
+Result:   PASS
+
+Review: I bought this as a birthday present.
+Expected: None
+Actual:   Price
+Scores:   Battery: 15.68%, Performance: 20.22%, Screen: 26.66%, Price: 71.30%
+Result:   FAIL
+
+Review: Delivery took three days.
+Expected: None
+Actual:   None
+Scores:   Battery: 11.45%, Performance: 54.44%, Screen: 22.29%, Price: 38.52%
+Result:   PASS
+
+FINAL TEST RESULTS
+Test cases: 20
+Selected threshold: 0.70
+Exact-match accuracy: 60.0%
+Micro-precision: 87.5%
+Micro-recall: 77.8%
+Micro-F1: 82.4%
+
+These are manually labeled, synthetic examples, not a real-world benchmark.
+Do not adjust the threshold using the held-out test results.

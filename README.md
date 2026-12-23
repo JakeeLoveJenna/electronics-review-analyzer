@@ -1,52 +1,92 @@
-
 # Electronics Review Analyzer
 
-## 1. Project Description
+## Project Introduction
 
-An AI-powered web application that classifies electronics product reviews into four topics:
+Electronics Review Analyzer is an AI-powered web application that
+classifies electronics product reviews into different topics using
+Zero-shot Classification.
+
+The application runs locally using the BART-large-MNLI model
+without requiring an external inference API.
+
+## Group 2
+
+- Nguyễn Quý Cường - 26520224
+- Trần Xuân Bách - 26520129
+- Phan Vĩnh Hoàng - 26520598
+- Nguyễn Phi Long - 26521141
+
+## Classification Categories
 
 - Battery
 - Performance
 - Screen
 - Price
 
-## 2. Target Users
+## Features
 
-- Electronics customers
-- Online retailers
-- Product review analysts
+- Single-label Classification
+- Multi-label Classification
+- Adjustable Classification Threshold
+- Classification Score Visualization
+- Local AI Inference
+- Automated Model Testing
+- Docker Deployment
+- Input Validation
+- Threshold-based rejection in both classification modes
+- Detection of potentially irrelevant reviews
 
-## 3. Technologies
+## Technologies Used
 
 - Python
 - Streamlit
 - Hugging Face Transformers
 - PyTorch
+- BART-large-MNLI
 - Docker
+- GitHub
 
-## 4. AI Model
+## Data Sources
 
-Model: facebook/bart-large-mnli
+The application uses the pre-trained model
+`facebook/bart-large-mnli` from Hugging Face.
 
-Method: Zero-shot text classification.
+The model was fine-tuned on the MultiNLI dataset.
+No additional model training is required.
 
-- Input: An electronics product review.
-- Model: BART Large MNLI.
-- Output: Predicted topic and confidence score.
+Model source:
+https://huggingface.co/facebook/bart-large-mnli
 
-## 5. Application Workflow
+## Input and Output
 
-1. The user enters a product review.
-2. The user clicks the Analyze button.
-3. The AI model processes the review.
-4. The application displays the predicted topic and score.
+Input:
 
-## 6. Run Locally
+"The battery lasts all day, but the screen is too dark."
 
-Install dependencies:
+Expected output:
+
+- Battery
+- Screen
+
+The application also displays the classification score
+for each topic.
+
+## How It Works
+
+1. Receive an electronics product review.
+2. Convert the input into tokens.
+3. Generate hypotheses for each category.
+4. Evaluate the hypotheses using BART-large-MNLI.
+5. Calculate classification scores.
+6. Return the highest-scoring topic in single-label mode,
+   or filter topics using the threshold in multi-label mode.
+
+## Installation
+
+Install the required libraries:
 
 ```bash
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
 Run the application:
@@ -55,38 +95,60 @@ Run the application:
 python -m streamlit run app.py
 ```
 
-## 7. Run with Docker
+Open:
+
+http://localhost:8501
+
+## Docker Deployment
 
 Build the Docker image:
 
 ```bash
-docker build -t electronics-review-analyzer .
+docker build -f dockerfile -t electronics-review-analyzer:v2 .
 ```
 
-Run the container:
+Run the Docker container:
 
 ```bash
-docker run -p 8501:8501 --name electronics-app electronics-review-analyzer
+docker run --rm -p 8501:8501 electronics-review-analyzer:v2
 ```
 
-Open http://localhost:8501 in your browser.
+The model may require an internet connection to download
+its files during the first run.
 
-An internet connection is required for the initial model download.
+## Model Evaluation
 
-## 8. Test Results
+The project uses 40 manually labeled synthetic review samples:
 
-| Input | Expected | Actual | Score |
-|---|---|---|---|
-| The battery lasts for two days. | Battery | Battery | 62.82% |
-| The phone runs smoothly without any lag. | Performance | Performance | 53.10% |
-| The display is bright and colorful. | Screen | Screen | 42.48% |
-| This laptop is too expensive. | Price | Price | 78.20% |
+- 20 validation samples for threshold selection.
+- 20 held-out test samples for evaluation.
 
-Correct predictions: 4/4.
+Run automated testing:
 
-## 9. Limitations
+```bash
+python test_model.py
+```
 
-- The application predicts only one topic per review.
-- The model may misclassify complex or ambiguous reviews.
-- The initial model download requires time and storage.
-- The test dataset is small and does not represent overall model accuracy.
+### Test Results
+
+| Metric | Result |
+|---|---:|
+| Selected Threshold | 0.70 |
+| Exact-match Accuracy | 60.0% |
+| Micro-Precision | 87.5% |
+| Micro-Recall | 77.8% |
+| Micro-F1 Score | 82.4% |
+
+These results apply only to the custom evaluation dataset
+and do not represent performance on all real-world reviews.
+
+## Future Improvements
+
+- Expand the evaluation dataset.
+- Improve multi-label classification performance.
+- Support more review categories.
+- Support reviews in multiple languages.
+
+## Course Information
+
+SE005 - Introduction to Software Engineering
